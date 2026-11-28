@@ -69,7 +69,7 @@ public sealed class OrganizationService(IOrganizationDbContext db, IAccessContro
 }
 
 public sealed class BranchService(IOrganizationDbContext db, IAccessControl access, IPeopleBranchUsage peopleUsage, IAssignmentUsage assignmentUsage,
-    IAcademicUsage academicUsage, IFinanceUsage financeUsage)
+    IAcademicUsage academicUsage, IFinanceUsage financeUsage, EEMP.Modules.Consultation.Contracts.IConsultationBranchUsage consultationUsage)
 {
     public async Task<PagedResult<BranchDto>> ListAsync(PageRequest page, CancellationToken ct)
     {
@@ -122,7 +122,7 @@ public sealed class BranchService(IOrganizationDbContext db, IAccessControl acce
         await access.EnsureTenantWideAsync(Permissions.BranchesManage, ct);
         var branch = await db.Branches.FirstOrDefaultAsync(b => b.Id == id, ct) ?? throw new NotFoundException();
         if (await peopleUsage.IsBranchReferencedAsync(id, ct) || await assignmentUsage.IsBranchReferencedAsync(id, ct) ||
-            await academicUsage.IsBranchReferencedAsync(id, ct))
+            await academicUsage.IsBranchReferencedAsync(id, ct) || await consultationUsage.IsBranchReferencedAsync(id, ct))
             throw new ConflictException(ErrorCodes.BranchInUse);
         // DL-085: fee items, invoices, payments or refunds in this branch keep it (financial records must stay attributable).
         if (await financeUsage.IsBranchReferencedAsync(id, ct)) throw new ConflictException(FinanceStandingErrors.RecordsExist);
