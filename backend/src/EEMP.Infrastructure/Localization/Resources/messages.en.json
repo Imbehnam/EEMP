@@ -216,6 +216,8 @@
   "workflow.subject_mismatch": "The workflow does not match this kind of item.",
   "workflow.unknown_assignee": "The selected approver does not exist.",
   "workflow.branch_not_found": "The branch does not exist.",
+  "finance.records_exist": "Financial records (invoices or payments) reference this record, so it cannot be deleted.",
+  "workflow.step_permission_not_allowed": "Approval steps for this kind of item must require one of these permissions: {allowed}.",
   "consultation.consultant_exists": "This user already has a consultant profile.",
   "consultation.user_not_found": "The selected user was not found.",
   "consultation.consultant_inactive": "This consultant is inactive.",
